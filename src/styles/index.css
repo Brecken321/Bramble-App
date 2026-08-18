@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   BRAMBLE DESIGN SYSTEM
+   ----------------------------------------------------------------------------
+   Original identity — deliberately distinct from other gamified language apps.
+   Theme: "twilight hedgerow". A deep plum night sky, lit by honey-gold and
+   berry-pink. Correct answers glow mint (not the grass-green used elsewhere).
+   ========================================================================== */
+
+@theme {
+  /* --- Core surfaces (deep plum night) --- */
+  --color-ink: #150e29;
+  --color-ink-2: #1d1338;
+  --color-surface: #271a4b;
+  --color-surface-2: #33235e;
+  --color-surface-3: #402c73;
+  --color-hairline: #4b3585;
+
+  /* --- Brand: honey gold (primary action) --- */
+  --color-honey-300: #ffe0a3;
+  --color-honey-400: #ffcb6e;
+  --color-honey-500: #ffb84d;
+  --color-honey-600: #f59a1f;
+  --color-honey-700: #c9760c;
+
+  /* --- Brand: berry pink (secondary / streak) --- */
+  --color-berry-300: #ffb3cd;
+  --color-berry-400: #ff7ea8;
+  --color-berry-500: #ff4f88;
+  --color-berry-600: #e42c68;
+
+  /* --- Semantic --- */
+  --color-mint-300: #9df5db;
+  --color-mint-400: #4fe0b5;
+  --color-mint-500: #21c99a;
+  --color-mint-600: #12a37c;
+
+  --color-coral-300: #ffb1b1;
+  --color-coral-400: #ff7a7a;
+  --color-coral-500: #f65454;
+  --color-coral-600: #d63333;
+
+  --color-sky-400: #7cc4ff;
+  --color-sky-500: #3ba0f5;
+
+  /* --- Text --- */
+  --color-cream: #fdf7ee;
+  --color-lilac: #c3b2e8;
+  --color-lilac-dim: #8f7cbb;
+
+  /* --- Type --- */
+  --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  /* --- Motion --- */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-weight: 600;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    font-family: inherit;
+    font-weight: 800;
+  }
+
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Ambient starfield-ish glow behind everything */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 184, 77, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, rgba(255, 79, 136, 0.12), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 95% 60%, rgba(79, 224, 181, 0.08), transparent 70%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-3);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-hairline);
+    background-clip: content-box;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* The signature Bramble button: a solid face sitting on a darker "lip",
+   which compresses on press. Gives every tap physical weight. */
+@utility btn-3d {
+  position: relative;
+  border-radius: 1rem;
+  border-bottom-width: 4px;
+  border-bottom-style: solid;
+  transition:
+    transform 80ms ease-out,
+    filter 140ms ease-out,
+    border-bottom-width 80ms ease-out;
+  will-change: transform;
+}
+
+@utility shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-surface-2) 20%,
+    var(--color-surface-3) 40%,
+    var(--color-surface-2) 60%
+  );
+  background-size: 220% 100%;
+  animation: shimmer-slide 1.4s linear infinite;
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+@keyframes shimmer-slide {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+/* Streak flame flicker */
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-1deg);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.06) rotate(1.5deg);
+    filter: brightness(1.15);
+  }
+  50% {
+    transform: scale(0.97) rotate(-1.5deg);
+    filter: brightness(0.95);
+  }
+  75% {
+    transform: scale(1.04) rotate(0.5deg);
+    filter: brightness(1.1);
+  }
+}
+
+.animate-flicker {
+  animation: flicker 1.6s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+/* Reduced motion: strip the decorative loops, keep functional transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flicker,
+  .shimmer {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
